@@ -14,11 +14,11 @@ workspace/
 └── multition-docs/
 ```
 
-## Chạy database và object storage
+## Chạy PostgreSQL local
 
 ```bash
 cp .env.example .env
-docker compose -f compose.dev.yaml up -d postgres minio
+docker compose -f compose.dev.yaml up -d postgres
 ```
 
 Nếu chạy API trực tiếp trên máy, chạy migration từ API repo:
@@ -43,10 +43,8 @@ Profile `apps` tự chạy service `migrate` trước khi Core API khởi độn
 |---|---|
 | Core API | `http://localhost:4000` |
 | PostgreSQL | `localhost:5432` |
-| MinIO API | `http://localhost:9000` |
-| MinIO console | `http://localhost:9001` |
 
-`postgres` và `minio` chạy mặc định. Dùng profile `apps` để chạy thêm migration
+`postgres` chạy mặc định. Dùng profile `apps` để chạy thêm migration
 và API bằng Docker. Khi cần hot reload, chạy API trực tiếp theo README của repo.
 
 ## Clone toàn bộ workspace
@@ -67,15 +65,17 @@ repo trong cùng một cửa sổ VS Code.
 Hướng dẫn cài đặt và cộng tác: [Developer onboarding](https://github.com/Multition/multition-docs/blob/main/development/onboarding.md).
 OpenAPI và công cụ đồng bộ type nằm trong `multition-api/openapi/`.
 
-## Cloud
+## Kế hoạch cloud
 
-Blueprint `multition-api/render.yaml` khai báo NestJS Web Service và PostgreSQL 18 cùng region Singapore. Render theo dõi `main` và deploy sau CI. Bước pre-deploy áp dụng Prisma migrations, sau đó Render chờ `/ready` kiểm tra kết nối database. Blueprint dùng gói tính phí để hỗ trợ pre-deploy và phục vụ pilot ổn định.
+- Backend NestJS chạy bằng Docker trên AWS EC2. GitHub Actions kiểm tra, build image lên ECR rồi triển khai bằng AWS Systems Manager.
+- Supabase cung cấp Google OAuth và PostgreSQL. Cloudflare R2 là kho CV riêng tư. Có thể dùng Cloudflare Tunnel cho hostname HTTPS của API khi domain đã được chọn.
+- Landing page Assignment 3 build và phát hành độc lập trên Cloudflare Workers Static Assets. Docker Compose trong repo này phục vụ phát triển local.
 
 [Kiến trúc và CI/CD Assignment 3](https://github.com/Multition/multition-docs/blob/main/architecture/assignment-3.md)
 
 ## Production boundary
 
-- Database và object storage phải dùng managed secrets; không dùng giá trị local.
-- Trong hạ tầng backend, chỉ công khai Core API.
+- Cấu hình secret Supabase và R2 trong môi trường backend.
+- Mở API qua HTTPS. Quyền xem CV được backend kiểm tra theo đơn ứng tuyển.
 - Ghi request ID trong log và loại trừ nội dung CV hoặc tài liệu cá nhân.
-- Backup, migration, error monitoring và rollback phải được kiểm tra trước demo production.
+- Kiểm tra migration, monitoring và rollback trước pilot.

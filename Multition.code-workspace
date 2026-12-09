@@ -10,12 +10,10 @@
     "editor.formatOnSave": true,
     "files.exclude": {
       "**/.DS_Store": true,
-      "**/.venv": true,
       "**/node_modules": true,
       "**/dist": true
     },
     "search.exclude": {
-      "**/.venv": true,
       "**/node_modules": true,
       "**/dist": true,
       "**/coverage": true
