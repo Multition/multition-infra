@@ -4,7 +4,7 @@ set -eu
 workspace_dir=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 status=0
 
-for command in node npm python3.12 docker; do
+for command in node npm docker; do
   if command -v "$command" >/dev/null 2>&1; then
     echo "ok: $command"
   else
@@ -17,7 +17,6 @@ for repository in \
   multition-mobile \
   multition-web \
   multition-api \
-  multition-ai \
   multition-infra \
   multition-docs
 do
