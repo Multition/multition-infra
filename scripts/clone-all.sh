@@ -9,7 +9,6 @@ for repository in \
   multition-mobile \
   multition-web \
   multition-api \
-  multition-ai \
   multition-docs
 do
   destination="$workspace_dir/$repository"
