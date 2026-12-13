@@ -26,7 +26,7 @@ Nếu chạy API trực tiếp trên máy, chạy migration từ API repo:
 ```bash
 cd ../multition-api
 cp .env.example .env
-npm install
+npm ci
 npm run db:generate
 npm run db:migrate:prod
 ```
@@ -66,6 +66,8 @@ Hướng dẫn cài đặt và cộng tác: [Developer onboarding](https://githu
 OpenAPI và công cụ đồng bộ type nằm trong `multition-api/openapi/`.
 
 ## Kế hoạch cloud
+
+Trần Nhật Bảo Anh phụ trách OAuth, hạ tầng, landing page, CI/CD, tích hợp source và release. Trương Hữu Quốc bàn giao Prisma migrations và seed trong repo API. [Phân công Assignment 3](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-handoff.md)
 
 - Backend NestJS chạy bằng Docker trên AWS EC2. GitHub Actions kiểm tra, build image lên ECR rồi triển khai bằng AWS Systems Manager.
 - Supabase cung cấp Google OAuth và PostgreSQL. Cloudflare R2 là kho CV riêng tư. Có thể dùng Cloudflare Tunnel cho hostname HTTPS của API khi domain đã được chọn.
