@@ -38,6 +38,7 @@ docker compose -f compose.dev.yaml --profile apps up --build
 ```
 
 Profile `apps` tự chạy service `migrate` trước khi Core API khởi động.
+Khi kiểm thử đăng nhập, đặt `SUPABASE_URL` và `ADMIN_USER_IDS` trong `.env` của repo infra để Compose truyền vào service API. Mobile dùng cùng project Supabase.
 
 | Service | URL |
 |---|---|

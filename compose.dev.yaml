@@ -40,6 +40,8 @@ services:
       PORT: 4000
       LOG_LEVEL: info
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-multition}:${POSTGRES_PASSWORD:-multition}@postgres:5432/${POSTGRES_DB:-multition}
     ports:
       - "${API_PORT:-4000}:4000"
