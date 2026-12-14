@@ -73,7 +73,7 @@ Trần Nhật Bảo Anh phụ trách OAuth, hạ tầng, landing page, CI/CD, t�
 - Supabase cung cấp Google OAuth và PostgreSQL. Cloudflare R2 là kho CV riêng tư. Có thể dùng Cloudflare Tunnel cho hostname HTTPS của API khi domain đã được chọn.
 - Landing page Assignment 3 build và phát hành độc lập trên Cloudflare Workers Static Assets. Docker Compose trong repo này phục vụ phát triển local.
 
-[Kiến trúc và CI/CD Assignment 3](https://github.com/Multition/multition-docs/blob/main/architecture/assignment-3.md)
+[Triển khai API lên EC2](aws/README.md) · [Kho CV riêng tư](storage/r2.md) · [Kiến trúc và CI/CD Assignment 3](https://github.com/Multition/multition-docs/blob/main/architecture/assignment-3.md)
 
 ## Production boundary
 
