@@ -37,8 +37,10 @@ npm run db:migrate:prod
 docker compose -f compose.dev.yaml --profile apps up --build
 ```
 
-Profile `apps` tự chạy service `migrate` trước khi Core API khởi động.
+Profile `apps` tự chạy service `migrate` trước khi API khởi động.
 Khi kiểm thử đăng nhập, đặt `SUPABASE_URL` và `ADMIN_USER_IDS` trong `.env` của repo infra để Compose truyền vào service API. Mobile dùng cùng project Supabase.
+
+Để thử upload và chia sẻ CV, điền bốn biến `R2_*` trong `.env` của repo infra bằng cấu hình bucket dev/test. Có thể để trống các biến này khi thử các luồng khác. [Cấu hình kho CV riêng tư](storage/r2.md)
 
 | Service | URL |
 |---|---|
