@@ -78,6 +78,8 @@ Trần Nhật Bảo Anh phụ trách OAuth, hạ tầng, landing page, CI/CD, t�
 
 [Triển khai API lên EC2](aws/README.md) · [Kho CV riêng tư](storage/r2.md) · [Kiến trúc và CI/CD Assignment 3](https://github.com/Multition/multition-docs/blob/main/architecture/assignment-3.md)
 
+[Khai báo AI của hạ tầng](AI_ASSISTANCE.md) · [Minh chứng vận hành](https://github.com/Multition/multition-docs/blob/main/development/assignment-3-pilot.md#minh-chứng-vận-hành-sau-phát-hành)
+
 ## Production boundary
 
 - Cấu hình secret Supabase và R2 trong môi trường backend.
